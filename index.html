@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GaussianDiT generates whole indoor 3D Gaussian scenes with a spatial latent diffusion transformer in about two seconds.">
+  <meta name="keywords" content="GaussianDiT, 3D Gaussian Splatting, scene generation, latent diffusion, flow matching, VAE">
+  <title>GaussianDiT: 3D Gaussian Scene Generation with Spatial Latent Diffusion</title>
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@0.9.4/css/bulma.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='35' cy='55' r='22' fill='%233b5bdb' opacity='.85'/%3E%3Ccircle cx='62' cy='42' r='26' fill='%2374c0fc' opacity='.8'/%3E%3Ccircle cx='60' cy='70' r='16' fill='%23f59f00' opacity='.85'/%3E%3C/svg%3E">
+  <script defer src="static/js/index.js"></script>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop has-text-centered">
+      <h1 class="title is-1 publication-title"><img class="title-logo" src="static/images/logo.svg" alt="" aria-hidden="true"><span class="highlight">GaussianDiT</span>: 3D Gaussian Scene Generation with Spatial Latent Diffusion</h1>
+      <div class="author-grid publication-authors">
+        <a class="author-card" href="https://runyiyang.github.io/"><img src="static/images/authors/runyi-yang.jpg" alt="Runyi Yang" width="84" height="84"><span class="author-name">Runyi Yang<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/mengjiao-ma/"><img src="static/images/authors/mengjiao-ma.jpg" alt="Mengjiao Ma" width="84" height="84"><span class="author-name">Mengjiao Ma<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/letian-shi/"><img src="static/images/authors/letian-shi.jpg" alt="Letian Shi" width="84" height="84"><span class="author-name">Letian Shi<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/deheng-zhang/"><img src="static/images/authors/deheng-zhang.jpg" alt="Deheng Zhang" width="84" height="84"><span class="author-name">Deheng Zhang<sup>1</sup></span></a>
+        <span class="author-break" aria-hidden="true"></span>
+        <a class="author-card" href="https://scholar.google.com/citations?user=N0WHQ2wAAAAJ"><img src="static/images/authors/kanzhi-wu.jpg" alt="Kanzhi Wu" width="84" height="84"><span class="author-name">Kanzhi Wu<sup>2</sup></span></a>
+        <a class="author-card" href="https://ahupujr.github.io/"><img src="static/images/authors/lei-sun.jpg" alt="Lei Sun" width="84" height="84"><span class="author-name">Lei Sun<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/luc-van-gool/"><img src="static/images/authors/luc-van-gool.jpg" alt="Luc Van Gool" width="84" height="84"><span class="author-name">Luc Van Gool<sup>1</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/ajad-chhatkuli/"><img src="static/images/authors/ajad-chhatkuli.jpg" alt="Ajad Chhatkuli" width="84" height="84"><span class="author-name">Ajad Chhatkuli<sup>1,&dagger;</sup></span></a>
+        <a class="author-card" href="https://vision.insait.ai/people/danda-paudel/"><img src="static/images/authors/danda-paudel.jpg" alt="Danda Pani Paudel" width="84" height="84"><span class="author-name">Danda Pani Paudel<sup>1,&dagger;</sup></span></a>
+      </div>
+      <div class="is-size-6 publication-authors">
+        <span class="author-block"><sup>1</sup>INSAIT, Institute for Computer Science, Artificial Intelligence and Technology</span>
+        <span class="author-block"><sup>2</sup>vivo Mobile Communication Co., Ltd.</span>
+      </div>
+      <div class="is-size-6 publication-authors">
+        <span class="author-block"><sup>&dagger;</sup>Equal supervision</span>
+      </div>
+      <div class="publication-links">
+        <span class="link-block"><a href="https://arxiv.org/abs/2612.02454" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+        <span class="link-block"><a href="https://youtu.be/bdCAz1tl5cI" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
+        <span class="link-block"><a href="https://github.com/GaussianDiT/GaussianDiT" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="fab fa-github"></i></span><span>Code</span><span class="gh-stars" id="gh-stars" hidden><i class="fas fa-star" aria-hidden="true"></i><span class="gh-stars-n"></span></span></a></span>
+        <span class="link-block"><a href="https://huggingface.co/GaussianDiT" class="button is-normal is-rounded is-dark">
+          <span class="icon"><img src="static/images/hf-logo.svg" alt="Hugging Face" class="hf-icon"></span><span>Models</span></a></span>
+        <span class="link-block"><a href="https://lnkd.in/p/dGb3AJbR" class="button is-normal is-rounded is-dark">
+          <span class="icon"><i class="fab fa-linkedin"></i></span><span>LinkedIn</span></a></span>
+        <span class="link-block"><a href="https://www.xiaohongshu.com/discovery/item/6b11840e000000001203fa04?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABWursnhKslUJY2U8ahX_AApbRYwn955gwKYPdhgmor1Y=&amp;xsec_source=pc_share" class="button is-normal is-rounded is-dark">
+          <span class="icon"><img src="static/images/xhs-logo.png" alt="" class="hf-icon"></span><span>rednote</span></a></span>
+      </div>
+      <div class="video-embed top-video" id="video"><iframe src="https://www.youtube.com/embed/bdCAz1tl5cI?rel=0" title="GaussianDiT video"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <div class="tldr"><span class="tldr-label">TL;DR</span>
+        <p>GaussianDiT encodes a whole indoor 3DGS scene into a compact spatial latent grid and generates that grid with a single flow
+        Transformer. A full scene takes about <b>two seconds</b>, 458&times; faster than autoregressive GaussianGPT, and the same model
+        also <b>completes</b> partial scenes and <b>edits</b> existing ones.</p></div>
+      <div class="tldr news"><span class="tldr-label">News</span>
+        <ul>
+          <li><b>2026-12-14</b> Pretrained models are on Hugging Face:
+            <a href="https://huggingface.co/GaussianDiT/GaussianVAE">GaussianVAE</a>,
+            <a href="https://huggingface.co/GaussianDiT/GaussianDiT-B">GaussianDiT-B</a> and
+            <a href="https://huggingface.co/GaussianDiT/GaussianDiT-L">GaussianDiT-L</a>.</li>
+          <li><b>2026-12-01</b> Paper on <a href="https://arxiv.org/abs/2612.02454">arXiv</a>,
+            <a href="https://github.com/GaussianDiT/GaussianDiT">code</a> released.</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="abstract">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Abstract</h2>
+    <div class="teaser abstract-teaser">
+      <img src="static/images/teaser.jpg" alt="GaussianDiT overview: GaussianVAE, GaussianDiT, generation, completion, editing and speed" loading="eager">
+    </div>
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <div class="content has-text-justified">
+          <p>Structured latent diffusion can now generate high-fidelity single 3D objects as Gaussians, while practical scene-level
+          counterparts remain limited in scope and fidelity. We present GaussianDiT, a framework for fast generation of indoor 3D
+          Gaussian scenes via diffusion. We first learn a compact and structured full-scene Gaussian encoder by building on a
+          pretrained 3DGS foundation model. GaussianVAE uses a hierarchical adaptive decoder that produces a varying number of
+          Gaussian primitives in hierarchically decoded cells. The number of latents therefore stays limited, and generation
+          becomes tractable with a single flow Transformer. This simple design enables several generative applications with
+          better quality and a large speedup.</p>
+          <p>On a corpus of more than 7,000 indoor scenes, GaussianDiT improves geometric coverage from 40.6% to 64.1% over the
+          autoregressive baseline and gives better completions. Sampling a scene takes about two seconds, 458&times; faster than the
+          state-of-the-art GaussianGPT.</p>
+        </div>
+        <div class="stats">
+          <div class="stat"><div class="num">2.1 s</div><div class="lbl">per scene on one H200</div></div>
+          <div class="stat"><div class="num">458&times;</div><div class="lbl">faster than GaussianGPT</div></div>
+          <div class="stat"><div class="num">64.1%</div><div class="lbl">COV-CD (GaussianGPT: 40.6%)</div></div>
+          <div class="stat"><div class="num">19.55 dB</div><div class="lbl">reconstruction PSNR (GaussianGPT: 16.86)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Method</h2>
+    <div class="content has-text-justified">
+      <p><b>GaussianVAE</b> encodes a 3DGS scene into <b>one 512-d latent per 32 cm cell</b>. The encoder pools features of
+      the pretrained 3DGS foundation model <a href="https://github.com/GaussianWorld/Chorus">Chorus</a> and every raw Gaussian
+      into a dense grid. The hierarchical decoder predicts 8 cm and 4 cm occupancy, then up to 16 Gaussians per 4 cm cell, so
+      each region gets as many primitives as it needs. <b>GaussianDiT</b> is a rectified-flow Transformer over the latents of a
+      whole scene: one token per 64 cm block, full attention with 3D RoPE on metric positions. Known tokens get a small noise
+      level and no loss, so the same network generates scenes from scratch and completes partial ones.</p>
+    </div>
+    <div class="figure"><img src="static/images/method.jpg" alt="GaussianVAE encoder, hierarchical decoder and the spatial rectified flow" loading="lazy"></div>
+    <p class="figure-caption">(a) Gaussian scene encoder, (b) hierarchical adaptive Gaussian decoder, (c) attention layers, (d) spatial rectified flow.</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Unconditional generation</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Scenes generated from noise by GaussianDiT-B, shown as
+      dollhouse orbits. These samples went through the test-time self-refinement loop of the supplementary material.</p>
+    <div class="gallery cols-3">
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_01.mp4" poster="static/images/posters/uncond_01.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_02.mp4" poster="static/images/posters/uncond_02.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_03.mp4" poster="static/images/posters/uncond_03.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_04.mp4" poster="static/images/posters/uncond_04.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_05.mp4" poster="static/images/posters/uncond_05.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_06.mp4" poster="static/images/posters/uncond_06.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_07.mp4" poster="static/images/posters/uncond_07.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_08.mp4" poster="static/images/posters/uncond_08.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/uncond_09.mp4" poster="static/images/posters/uncond_09.jpg" muted loop playsinline preload="none"></video><div class="cap"><span></span><span class="tag">GaussianDiT-B</span></div></div>
+    </div>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/uncond_cmp.jpg" alt="Unconditional samples of GaussianDiT and GaussianGPT" loading="lazy"></div>
+    <p class="figure-caption">Unconditional samples of GaussianDiT (top) and GaussianGPT (bottom), overview and close-up.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Scene completion</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Given part of a test scene (one half, or everything
+      outside a missing interior box), GaussianDiT generates the rest. Left: known input, right: completed scene.</p>
+    <div class="gallery cols-2">
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0051_839903__box0.mp4" poster="static/images/posters/complete_interiorgs_0051_839903__box0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · interior box missing</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0125_840026__half0.mp4" poster="static/images/posters/complete_interiorgs_0125_840026__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · one half known</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0458_840515__half0.mp4" poster="static/images/posters/complete_interiorgs_0458_840515__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · one half known</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0636_841443__box0.mp4" poster="static/images/posters/complete_interiorgs_0636_841443__box0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · interior box missing</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0659_841474__half0.mp4" poster="static/images/posters/complete_interiorgs_0659_841474__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · one half known</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_interiorgs_0732_841582__half0.mp4" poster="static/images/posters/complete_interiorgs_0732_841582__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · one half known</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_scannetpp_38d58a7a31__box0.mp4" poster="static/images/posters/complete_scannetpp_38d58a7a31__box0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>ScanNet++ · interior box missing</span></div></div>
+<div class="card-video"><div class="split-labels two"><span class="">Input (known part)</span><span class="ours">GaussianDiT completion</span></div><video data-lazy data-src="static/videos/complete_scannetpp_578511c8a9__half0.mp4" poster="static/images/posters/complete_scannetpp_578511c8a9__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>ScanNet++ · one half known</span></div></div>
+    </div>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/completion.jpg" alt="Completion with GaussianDiT and GaussianGPT" loading="lazy"></div>
+    <p class="figure-caption">Completion of the same half-scene inputs by GaussianDiT (top) and GaussianGPT (bottom).</p>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Scene editing</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Replace, harmonise or insert objects: edit the Gaussians,
+      re-encode, and let GaussianDiT denoise the edited region so it fits the room.</p>
+    <div class="figure"><img src="static/images/editing.jpg" alt="Replace sofa, harmonise bed, insert armchair" loading="lazy" style="max-width:760px;display:block;margin:0 auto"></div>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_edit.jpg" alt="More editing results" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">From noise to scene</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">The predicted clean scene at every one of the 50 sampling steps.</p>
+    <div class="gallery cols-3">
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_c_interiorgs_0125_840026__half0.mp4" poster="static/images/posters/denoise_c_interiorgs_0125_840026__half0.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS · completion</span><span class="tag">50 Euler steps</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_u_01.mp4" poster="static/images/posters/denoise_u_01.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Unconditional</span><span class="tag">50 Euler steps</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_u_02.mp4" poster="static/images/posters/denoise_u_02.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Unconditional</span><span class="tag">50 Euler steps</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_u_03.mp4" poster="static/images/posters/denoise_u_03.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Unconditional</span><span class="tag">50 Euler steps</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_u_04.mp4" poster="static/images/posters/denoise_u_04.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Unconditional</span><span class="tag">50 Euler steps</span></div></div>
+<div class="card-video"><video data-lazy data-src="static/videos/denoise_u_05.mp4" poster="static/images/posters/denoise_u_05.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Unconditional</span><span class="tag">50 Euler steps</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Reconstruction with GaussianVAE</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Test scenes encoded and decoded by GaussianVAE and by the VQ-VAE of GaussianGPT.</p>
+    <div class="gallery cols-1">
+<div class="card-video"><div class="split-labels three"><span class="">Source 3DGS</span><span class="ours">GaussianVAE (ours)</span><span class="">GaussianGPT VQ-VAE</span></div><video data-lazy data-src="static/videos/recon_hypersim_ai_048_008.mp4" poster="static/images/posters/recon_hypersim_ai_048_008.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>Hypersim test scene</span></div></div>
+<div class="card-video"><div class="split-labels three"><span class="">Source 3DGS</span><span class="ours">GaussianVAE (ours)</span><span class="">GaussianGPT VQ-VAE</span></div><video data-lazy data-src="static/videos/recon_interiorgs_0537_840891.mp4" poster="static/images/posters/recon_interiorgs_0537_840891.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>InteriorGS test scene</span></div></div>
+<div class="card-video"><div class="split-labels three"><span class="">Source 3DGS</span><span class="ours">GaussianVAE (ours)</span><span class="">GaussianGPT VQ-VAE</span></div><video data-lazy data-src="static/videos/recon_scannetpp_7831862f02.mp4" poster="static/images/posters/recon_scannetpp_7831862f02.jpg" muted loop playsinline preload="none"></video><div class="cap"><span>ScanNet++ test scene</span></div></div>
+    </div>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/recon.jpg" alt="Reconstruction comparison" loading="lazy"></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Test-time self-refinement</h2>
+    <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Feeding a sample back through the generator (re-noise, denoise,
+      keep the more realistic candidate) cleans up layouts and details. Left: plain 50-step sample, right: after refinement.</p>
+    <div class="gallery cols-2">
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_01.mp4" poster="static/images/posters/refine_01.jpg" muted loop playsinline preload="none"></video></div>
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_02.mp4" poster="static/images/posters/refine_02.jpg" muted loop playsinline preload="none"></video></div>
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_03.mp4" poster="static/images/posters/refine_03.jpg" muted loop playsinline preload="none"></video></div>
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_04.mp4" poster="static/images/posters/refine_04.jpg" muted loop playsinline preload="none"></video></div>
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_05.mp4" poster="static/images/posters/refine_05.jpg" muted loop playsinline preload="none"></video></div>
+<div class="card-video"><div class="split-labels two"><span class="">Plain 50-step sample</span><span class="">After self-refinement</span></div><video data-lazy data-src="static/videos/refine_06.mp4" poster="static/images/posters/refine_06.jpg" muted loop playsinline preload="none"></video></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">More results</h2>
+    <div class="figure"><img src="static/images/supp_uncond.jpg" alt="Gallery of unconditional samples" loading="lazy"></div>
+    <p class="figure-caption">Unconditional samples across room types.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_completion.jpg" alt="Gallery of completions" loading="lazy"></div>
+    <p class="figure-caption">Completions of test scenes.</p>
+    <div class="figure" style="margin-top:1.5rem"><img src="static/images/supp_diverse.jpg" alt="Diverse completions of one input" loading="lazy"></div>
+    <p class="figure-caption">Four completions of the same input (one side observed, or an interior hole) next to the held-out scene.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3 has-text-centered">Quantitative results</h2>
+    <div class="columns is-multiline is-centered">
+      <div class="column is-half">
+        <div class="table-title">Reconstruction (934 test scenes)</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>CD&darr;</th></tr></thead>
+          <tbody><tr><td>Can3Tok</td><td>9.74</td><td>0.315</td><td>0.868</td><td>2752</td></tr>
+          <tr><td>DiffGS</td><td>9.54</td><td>0.227</td><td>0.772</td><td>457.9</td></tr>
+          <tr><td>GaussianGPT</td><td>16.86</td><td>0.562</td><td>0.481</td><td>13.85</td></tr>
+          <tr class="ours"><td>GaussianVAE</td><td>19.55</td><td>0.635</td><td>0.452</td><td>0.39</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="column is-half">
+        <div class="table-title">Unconditional generation (64 test crops)</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>FID&darr;</th><th>KID&darr;</th><th>COV-CD&uarr;</th><th>MMD-CD&darr;</th></tr></thead>
+          <tbody><tr><td>GaussianGPT</td><td>188.3</td><td>91.9</td><td>40.6</td><td>1926</td></tr>
+          <tr class="ours"><td>GaussianDiT-B</td><td>187.9</td><td>99.4</td><td>64.1</td><td>1104</td></tr></tbody>
+        </table></div>
+      </div>
+      <div class="column is-full">
+        <div class="table-title">Scene completion, half scene known</div>
+        <div class="table-wrap"><table class="table results is-narrow">
+          <thead><tr><th>Method</th><th>FID&darr;</th><th>KID&darr;</th><th>PSNR&uarr;</th><th>SSIM&uarr;</th><th>LPIPS&darr;</th><th>CD&darr;</th><th>Time / scene</th></tr></thead>
+          <tbody><tr><td>GaussianGPT</td><td>182.2</td><td>94.0</td><td>11.97</td><td>0.396</td><td>0.654</td><td>5737</td><td>340 s</td></tr>
+          <tr class="ours"><td>GaussianDiT-B</td><td>154.0</td><td>64.7</td><td>14.87</td><td>0.540</td><td>0.579</td><td>163</td><td>2.1 s</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+    <p class="figure-caption">KID and CD are &times;10<sup>3</sup>; COV-CD is a percentage. FID and KID use torchvision's Inception-v3.</p>
+  </div>
+</section>
+
+<section class="section alt" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">BibTeX <button class="button is-small is-rounded" id="copy-bibtex" style="vertical-align:middle">Copy</button></h2>
+    <pre class="bibtex"><code id="bibtex">@article{yang2026gaussiandit,
+  title   = {GaussianDiT: 3D Gaussian Scene Generation with Spatial Latent Diffusion},
+  author  = {Yang, Runyi and Ma, Mengjiao and Shi, Letian and Zhang, Deheng and Wu, Kanzhi and Sun, Lei and Van Gool, Luc and Chhatkuli, Ajad and Paudel, Danda Pani},
+  journal = {arXiv preprint arXiv:2612.02454},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<section class="section" id="acknowledgements">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Acknowledgements</h2>
+    <p>We thank the authors of
+      <a href="https://github.com/GaussianWorld/Chorus">Chorus</a>,
+      <a href="https://arxiv.org/abs/2503.18052">SceneSplat</a>,
+      <a href="https://arxiv.org/abs/2506.08710">SceneSplat++</a>,
+      <a href="https://nicolasvonluetzow.github.io/GaussianGPT/">GaussianGPT</a> and
+      <a href="https://insait-institute.github.io/gaussianvlm.github.io/">GaussianVLM</a>
+      for releasing their code, models and data.</p>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container is-max-desktop has-text-centered">
+    <p>The layout of this page follows the <a href="https://github.com/nerfies/nerfies.github.io">Nerfies project page</a>
+    (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>).</p>
+  </div>
+</footer>
+
+</body>
+</html>
