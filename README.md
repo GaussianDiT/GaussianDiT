@@ -1,13 +1,25 @@
+<p align="right">
+  <a href="https://insait.ai/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/media/insait-white.png">
+    <img align="left" src="assets/media/insait.png" alt="INSAIT" width="84">
+  </picture></a>
+  <a href="#overview">Overview</a> &nbsp;&nbsp;
+  <a href="#1-installation-setup-the-environment">Setup</a> &nbsp;&nbsp;
+  <a href="#3-pretrained-models">Models</a> &nbsp;&nbsp;
+  <a href="#4-generate-scenes">Generate</a> &nbsp;&nbsp;
+  <a href="#6-evaluation">Results</a> &nbsp;&nbsp;
+  <a href="#citation">Citation</a>
+</p>
+
 <div align="center"><h2><img src="assets/media/logo.svg" height="26" alt=""> GaussianDiT: 3D Gaussian Scene Generation with Spatial Latent Diffusion</h2></div>
 
 <p align="center">
-    <a href="https://gaussiandit.github.io/"><img src="https://img.shields.io/badge/Project-Page-ffa"/></a>
+    <a href="https://insait-institute.github.io/GaussianDiT/"><img src="https://img.shields.io/badge/Project-Page-ffa"/></a>
     <a href="https://arxiv.org/abs/2612.02454"><img src="https://img.shields.io/badge/arXiv-2612.02454-aff"/></a>
     <a href="https://youtu.be/bdCAz1tl5cI"><img src="https://img.shields.io/badge/Video-YouTube-ff69b4"/></a>
-    <a href="https://huggingface.co/GaussianDiT"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Hugging%20Face-yellow"/></a>
-    <a href="https://github.com/GaussianDiT/GaussianDiT"><img src="https://img.shields.io/github/stars/GaussianDiT/GaussianDiT?style=social"/></a>
+    <a href="https://huggingface.co/collections/INSAIT-Institute/gaussianditv1"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Models-Hugging%20Face-yellow"/></a>
+    <a href="https://github.com/insait-institute/GaussianDiT"><img src="https://img.shields.io/github/stars/insait-institute/GaussianDiT?style=social"/></a>
     <a href="https://lnkd.in/p/dGb3AJbR"><img src="https://img.shields.io/badge/LinkedIn-Post-0A66C2"/></a>
-    <a href="https://www.xiaohongshu.com/discovery/item/6b11840e000000001203fa04?source=webshare&xhsshare=pc_web&xsec_token=ABWursnhKslUJY2U8ahX_AApbRYwn955gwKYPdhgmor1Y=&xsec_source=pc_share"><img src="https://img.shields.io/badge/rednote-Post-FF2442?logo=xiaohongshu&logoColor=white"/></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-brightgreen"/></a>
 </p>
 
@@ -21,9 +33,11 @@
     <a href="https://vision.insait.ai/people/luc-van-gool/">Luc Van Gool</a><sup>1</sup>,
     <a href="https://vision.insait.ai/people/ajad-chhatkuli/">Ajad Chhatkuli</a><sup>1,&dagger;</sup>,
     <a href="https://vision.insait.ai/people/danda-paudel/">Danda Pani Paudel</a><sup>1,&dagger;</sup>
-    <br>
-    <sup>1</sup>INSAIT, Institute for Computer Science, Artificial Intelligence and Technology &nbsp;&nbsp;
-    <sup>2</sup>vivo Mobile Communication Co., Ltd.
+</p>
+
+<p align="center">
+    <sup>1</sup>&nbsp;INSAIT, Institute for Computer Science, Artificial Intelligence and Technology &nbsp;
+    <sup>2</sup>&nbsp;vivo&nbsp;Mobile&nbsp;Communication&nbsp;Co.,&nbsp;Ltd.
     <br>
     <sup>&dagger;</sup>Equal supervision
 </p>
@@ -33,10 +47,10 @@
   <img alt="Indoor scenes generated from noise by GaussianDiT-B" src="assets/media/generated_scenes.webp" width="100%">
 </div>
 
-> **2026-12-14.** Pretrained models released on [Hugging Face](https://huggingface.co/GaussianDiT):
-> [GaussianVAE](https://huggingface.co/GaussianDiT/GaussianVAE),
-> [GaussianDiT-B](https://huggingface.co/GaussianDiT/GaussianDiT-B) and
-> [GaussianDiT-L](https://huggingface.co/GaussianDiT/GaussianDiT-L).
+> **2026-12-14.** Pretrained models released on [Hugging Face](https://huggingface.co/collections/INSAIT-Institute/gaussianditv1):
+> [GaussianVAE](https://huggingface.co/INSAIT-Institute/GaussianVAE),
+> [GaussianDiT-B](https://huggingface.co/INSAIT-Institute/GaussianDiT-B) and
+> [GaussianDiT-L](https://huggingface.co/INSAIT-Institute/GaussianDiT-L).
 >
 > **2026-12-01.** Paper on [arXiv](https://arxiv.org/abs/2612.02454). Code released: training, data preparation,
 > sampling and the paper's evaluation.
@@ -130,9 +144,10 @@ After all stages the data folder should look like this:
 
 ## 3. Pretrained Models
 
-The weights are on the [Hugging Face Hub](https://huggingface.co/GaussianDiT) under the repo ids below; they are
-downloaded on first use. Each repo holds `config.json` and `model.safetensors` (EMA weights), and the scripts take the same repo
-ids. A DiT repo names its VAE in `config.json`, so the pipeline loads both from one id.
+The weights are hosted by [INSAIT on Hugging Face](https://huggingface.co/collections/INSAIT-Institute/gaussianditv1)
+and downloaded on first use. Each repository contains `config.json` and `model.safetensors` (EMA weights).
+The scripts accept the model IDs below. Each DiT configuration specifies its VAE, so the pipeline can load both
+from a single model ID.
 
 <center>
 <table>
@@ -153,7 +168,7 @@ ids. A DiT repo names its VAE in `config.json`, so the pipeline loads both from 
     <td>250M</td>
     <td>350K</td>
     <td>PSNR 19.55, CD ×10³ 0.39</td>
-    <td><a href="https://huggingface.co/GaussianDiT/GaussianVAE"><code>GaussianDiT/GaussianVAE</code></a></td>
+    <td><a href="https://huggingface.co/INSAIT-Institute/GaussianVAE"><code>INSAIT-Institute/GaussianVAE</code></a></td>
   </tr>
   <tr>
     <td>GaussianDiT-B</td>
@@ -161,7 +176,7 @@ ids. A DiT repo names its VAE in `config.json`, so the pipeline loads both from 
     <td>314M</td>
     <td>220K</td>
     <td>COV-CD 64.1%, completion PSNR 14.87</td>
-    <td><a href="https://huggingface.co/GaussianDiT/GaussianDiT-B"><code>GaussianDiT/GaussianDiT-B</code></a></td>
+    <td><a href="https://huggingface.co/INSAIT-Institute/GaussianDiT-B"><code>INSAIT-Institute/GaussianDiT-B</code></a></td>
   </tr>
   <tr>
     <td>GaussianDiT-L</td>
@@ -169,7 +184,7 @@ ids. A DiT repo names its VAE in `config.json`, so the pipeline loads both from 
     <td>606M</td>
     <td>200K</td>
     <td>&ndash;</td>
-    <td><a href="https://huggingface.co/GaussianDiT/GaussianDiT-L"><code>GaussianDiT/GaussianDiT-L</code></a></td>
+    <td><a href="https://huggingface.co/INSAIT-Institute/GaussianDiT-L"><code>INSAIT-Institute/GaussianDiT-L</code></a></td>
   </tr>
 </tbody>
 </table>
@@ -181,8 +196,8 @@ To load the parts separately:
 from gaussiandit.dit.model import GaussianDiT
 from gaussiandit.vae.model import DenseVAE
 
-dit = GaussianDiT.from_pretrained("GaussianDiT/GaussianDiT-B")
-vae = DenseVAE.from_pretrained("GaussianDiT/GaussianVAE")
+dit = GaussianDiT.from_pretrained("INSAIT-Institute/GaussianDiT-B")
+vae = DenseVAE.from_pretrained("INSAIT-Institute/GaussianVAE")
 ```
 
 > To train a VAE from scratch you also need the pretrained Chorus weights, `lang-dino-enc-pretrain-scan-ppv2-mp3d-mcmc.pth`.
@@ -194,7 +209,9 @@ vae = DenseVAE.from_pretrained("GaussianDiT/GaussianVAE")
 ```python
 from gaussiandit import GaussianDiTPipeline
 
-pipe = GaussianDiTPipeline.from_pretrained("GaussianDiT/GaussianDiT-B", device="cuda")
+pipe = GaussianDiTPipeline.from_pretrained(
+    "INSAIT-Institute/GaussianDiT-B", vae="INSAIT-Institute/GaussianVAE", device="cuda"
+)
 scene = pipe(size=(6.4, 4.8, 2.88), seed=0)     # a 6.4 m x 4.8 m room, 2.88 m high (about 1-2 s on an H200)
 pipe.save_ply(scene, "scene.ply")               # standard 3DGS PLY
 ```
@@ -203,11 +220,12 @@ or from the command line:
 
 ```bash
 # unconditional, four seeds -> samples/*.ply
-python scripts/sample.py --model GaussianDiT/GaussianDiT-B --size 6.4 4.8 2.88 --seeds 0 1 2 3 --out samples/
+python scripts/sample.py --model INSAIT-Institute/GaussianDiT-B --vae INSAIT-Institute/GaussianVAE \
+    --size 6.4 4.8 2.88 --seeds 0 1 2 3 --out samples/
 
 # completion: keep one half of a test scene and generate the rest (needs the packed latents)
-python scripts/sample.py --model GaussianDiT/GaussianDiT-B --packed data/latents/packed/test --index 12 \
-    --context half --out samples/
+python scripts/sample.py --model INSAIT-Institute/GaussianDiT-B --vae INSAIT-Institute/GaussianVAE \
+    --packed data/latents/packed/test --index 12 --context half --out samples/
 ```
 
 The PLY files open in any 3DGS viewer. Coordinates are in metres with z up. They have degree-0 colour only, because
@@ -247,7 +265,7 @@ Encode every scene with the frozen VAE, then pack the latents into memory-mapped
 about 185 GB.
 
 ```bash
-torchrun --nproc_per_node 8 scripts/export_latents.py --vae GaussianDiT/GaussianVAE \
+torchrun --nproc_per_node 8 scripts/export_latents.py --vae INSAIT-Institute/GaussianVAE \
     --manifest data/manifests/train.jsonl,data/manifests/val.jsonl,data/manifests/test.jsonl \
     --splits train,val,test --out data/latents
 python scripts/prepare_dit_data.py --latents data/latents --splits train,val,test
@@ -262,8 +280,8 @@ accum 2.
 
 ```bash
 torchrun --nproc_per_node 8 scripts/train_dit.py --config configs/dit/gaussiandit_b.json --out runs/dit_b
-python scripts/export_pretrained.py dit --ckpt runs/dit_b/checkpoints/step_0220000.pt --vae GaussianDiT/GaussianVAE \
-    --out hf/GaussianDiT-B
+python scripts/export_pretrained.py dit --ckpt runs/dit_b/checkpoints/step_0220000.pt \
+    --vae INSAIT-Institute/GaussianVAE --out hf/GaussianDiT-B
 ```
 
 ## 6. Evaluation
@@ -294,7 +312,7 @@ Whole-scene decodes of the 934 test scenes. Each scene is rendered at its 8 fixe
 (`assets/view_cache`) against the source Gaussians; CD is the Chamfer distance between Gaussian centres.
 
 ```bash
-torchrun --nproc_per_node 8 scripts/eval_vae.py reconstruct --vae GaussianDiT/GaussianVAE \
+torchrun --nproc_per_node 8 scripts/eval_vae.py reconstruct --vae INSAIT-Institute/GaussianVAE \
     --manifest data/manifests/test.jsonl --out eval/vae_test
 python scripts/eval_vae.py score --pred eval/vae_test --store data/store --split test --out eval/vae_scores
 python scripts/eval_vae.py aggregate --split test --out eval/vae_scores
@@ -309,7 +327,8 @@ python scripts/eval_vae.py aggregate --split test --out eval/vae_scores
 
 ```bash
 python scripts/eval_generation.py reference --store data/store --out eval/gen_ref
-torchrun --nproc_per_node 8 scripts/eval_generation.py generate --model GaussianDiT/GaussianDiT-B \
+torchrun --nproc_per_node 8 scripts/eval_generation.py generate \
+    --model INSAIT-Institute/GaussianDiT-B --vae INSAIT-Institute/GaussianVAE \
     --packed data/latents/packed/test --context none --out eval/gen_none
 python scripts/eval_generation.py score --gen eval/gen_none --ref eval/gen_ref --out eval/gen_none.json
 torchrun --nproc_per_node 8 scripts/eval_generation.py generate ... --context half --out eval/gen_half

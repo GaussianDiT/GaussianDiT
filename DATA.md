@@ -176,7 +176,7 @@ With these settings the units are deterministic:
 ## 4. VAE latents (`scripts/export_latents.py`)
 
 ```bash
-torchrun --nproc_per_node 8 scripts/export_latents.py --vae GaussianDiT/GaussianVAE \
+torchrun --nproc_per_node 8 scripts/export_latents.py --vae INSAIT-Institute/GaussianVAE \
     --manifest data/manifests/train.jsonl,data/manifests/val.jsonl,data/manifests/test.jsonl \
     --splits train,val,test --out data/latents
 ```
@@ -248,7 +248,7 @@ Median tokens per train scene:
 | Item | Content | Size |
 |---|---|---|
 | this repository: `assets/` | split lists; the 8 evaluation cameras per val / test scene; the 64 generation-evaluation templates and their reference cameras | 3 MB |
-| models | [`GaussianDiT/GaussianVAE`](https://huggingface.co/GaussianDiT/GaussianVAE), [`GaussianDiT/GaussianDiT-B`](https://huggingface.co/GaussianDiT/GaussianDiT-B), [`GaussianDiT/GaussianDiT-L`](https://huggingface.co/GaussianDiT/GaussianDiT-L) on the Hugging Face Hub | 4.7 GB |
+| models | [`INSAIT-Institute/GaussianVAE`](https://huggingface.co/INSAIT-Institute/GaussianVAE), [`INSAIT-Institute/GaussianDiT-B`](https://huggingface.co/INSAIT-Institute/GaussianDiT-B), [`INSAIT-Institute/GaussianDiT-L`](https://huggingface.co/INSAIT-Institute/GaussianDiT-L) on the Hugging Face Hub | 4.7 GB |
 | latents (to be released) | `packed/{train,val,test}` of the released VAE: everything the DiT needs | 183 GB |
 | store (to be released, subject to the dataset licenses) | the converted scenes of §2 | 524 GB |
 
