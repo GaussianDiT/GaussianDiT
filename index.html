@@ -16,10 +16,28 @@
 </head>
 <body>
 
-<section class="hero">
+<header class="site-header">
+  <nav class="site-nav container is-max-desktop" aria-label="Project sections">
+    <a class="institute" href="https://insait.ai/">
+      <img src="static/images/insait.png" alt="INSAIT" width="84" height="26">
+    </a>
+    <button class="nav-toggle" type="button" aria-controls="section-links" aria-expanded="false" hidden>
+      Menu <span aria-hidden="true"></span>
+    </button>
+    <div id="section-links">
+      <a href="#overview">Overview</a>
+      <a href="#methods">Methods</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#results">Results</a>
+      <a href="#BibTeX">BibTeX</a>
+    </div>
+  </nav>
+</header>
+
+<section class="hero" id="overview">
   <div class="hero-body">
     <div class="container is-max-desktop has-text-centered">
-      <h1 class="title is-1 publication-title"><img class="title-logo" src="static/images/logo.svg" alt="" aria-hidden="true"><span class="highlight">GaussianDiT</span>: 3D Gaussian Scene Generation with Spatial Latent Diffusion</h1>
+      <h1 class="title is-1 publication-title"><img class="title-logo" src="static/images/logo.svg" alt="" aria-hidden="true"><span class="highlight">GaussianDiT</span>: 3D&nbsp;Gaussian Scene Generation with Spatial Latent Diffusion</h1>
       <div class="author-grid publication-authors">
         <a class="author-card" href="https://runyiyang.github.io/"><img src="static/images/authors/runyi-yang.jpg" alt="Runyi Yang" width="84" height="84"><span class="author-name">Runyi Yang<sup>1</sup></span></a>
         <a class="author-card" href="https://vision.insait.ai/people/mengjiao-ma/"><img src="static/images/authors/mengjiao-ma.jpg" alt="Mengjiao Ma" width="84" height="84"><span class="author-name">Mengjiao Ma<sup>1</sup></span></a>
@@ -32,11 +50,11 @@
         <a class="author-card" href="https://vision.insait.ai/people/ajad-chhatkuli/"><img src="static/images/authors/ajad-chhatkuli.jpg" alt="Ajad Chhatkuli" width="84" height="84"><span class="author-name">Ajad Chhatkuli<sup>1,&dagger;</sup></span></a>
         <a class="author-card" href="https://vision.insait.ai/people/danda-paudel/"><img src="static/images/authors/danda-paudel.jpg" alt="Danda Pani Paudel" width="84" height="84"><span class="author-name">Danda Pani Paudel<sup>1,&dagger;</sup></span></a>
       </div>
-      <div class="is-size-6 publication-authors">
+      <div class="publication-authors affiliations">
         <span class="author-block"><sup>1</sup>INSAIT, Institute for Computer Science, Artificial Intelligence and Technology</span>
         <span class="author-block"><sup>2</sup>vivo Mobile Communication Co., Ltd.</span>
       </div>
-      <div class="is-size-6 publication-authors">
+      <div class="publication-authors supervision">
         <span class="author-block"><sup>&dagger;</sup>Equal supervision</span>
       </div>
       <div class="publication-links">
@@ -44,14 +62,12 @@
           <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
         <span class="link-block"><a href="https://youtu.be/bdCAz1tl5cI" class="button is-normal is-rounded is-dark">
           <span class="icon"><i class="fab fa-youtube"></i></span><span>Video</span></a></span>
-        <span class="link-block"><a href="https://github.com/GaussianDiT/GaussianDiT" class="button is-normal is-rounded is-dark">
+        <span class="link-block"><a href="https://github.com/insait-institute/GaussianDiT" class="button is-normal is-rounded is-dark">
           <span class="icon"><i class="fab fa-github"></i></span><span>Code</span><span class="gh-stars" id="gh-stars" hidden><i class="fas fa-star" aria-hidden="true"></i><span class="gh-stars-n"></span></span></a></span>
-        <span class="link-block"><a href="https://huggingface.co/GaussianDiT" class="button is-normal is-rounded is-dark">
+        <span class="link-block"><a href="https://huggingface.co/collections/INSAIT-Institute/gaussianditv1" class="button is-normal is-rounded is-dark">
           <span class="icon"><img src="static/images/hf-logo.svg" alt="Hugging Face" class="hf-icon"></span><span>Models</span></a></span>
         <span class="link-block"><a href="https://lnkd.in/p/dGb3AJbR" class="button is-normal is-rounded is-dark">
           <span class="icon"><i class="fab fa-linkedin"></i></span><span>LinkedIn</span></a></span>
-        <span class="link-block"><a href="https://www.xiaohongshu.com/discovery/item/6b11840e000000001203fa04?source=webshare&amp;xhsshare=pc_web&amp;xsec_token=ABWursnhKslUJY2U8ahX_AApbRYwn955gwKYPdhgmor1Y=&amp;xsec_source=pc_share" class="button is-normal is-rounded is-dark">
-          <span class="icon"><img src="static/images/xhs-logo.png" alt="" class="hf-icon"></span><span>rednote</span></a></span>
       </div>
       <div class="video-embed top-video" id="video"><iframe src="https://www.youtube.com/embed/bdCAz1tl5cI?rel=0" title="GaussianDiT video"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -63,11 +79,11 @@
       <div class="tldr news"><span class="tldr-label">News</span>
         <ul>
           <li><b>2026-12-14</b> Pretrained models are on Hugging Face:
-            <a href="https://huggingface.co/GaussianDiT/GaussianVAE">GaussianVAE</a>,
-            <a href="https://huggingface.co/GaussianDiT/GaussianDiT-B">GaussianDiT-B</a> and
-            <a href="https://huggingface.co/GaussianDiT/GaussianDiT-L">GaussianDiT-L</a>.</li>
+            <a href="https://huggingface.co/INSAIT-Institute/GaussianVAE">GaussianVAE</a>,
+            <a href="https://huggingface.co/INSAIT-Institute/GaussianDiT-B">GaussianDiT-B</a> and
+            <a href="https://huggingface.co/INSAIT-Institute/GaussianDiT-L">GaussianDiT-L</a>.</li>
           <li><b>2026-12-01</b> Paper on <a href="https://arxiv.org/abs/2612.02454">arXiv</a>,
-            <a href="https://github.com/GaussianDiT/GaussianDiT">code</a> released.</li>
+            <a href="https://github.com/insait-institute/GaussianDiT">code</a> released.</li>
         </ul></div>
     </div>
   </div>
@@ -104,7 +120,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="methods">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Method</h2>
     <div class="content has-text-justified">
@@ -120,7 +136,7 @@
   </div>
 </section>
 
-<section class="section alt">
+<section class="section alt" id="gallery">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Unconditional generation</h2>
     <p class="subtitle-note has-text-centered" style="margin-bottom:1rem">Scenes generated from noise by GaussianDiT-B, shown as
@@ -227,7 +243,7 @@
   </div>
 </section>
 
-<section class="section">
+<section class="section" id="results">
   <div class="container is-max-desktop">
     <h2 class="title is-3 has-text-centered">Quantitative results</h2>
     <div class="columns is-multiline is-centered">
